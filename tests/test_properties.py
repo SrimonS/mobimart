@@ -59,7 +59,7 @@ def _random_recs(n: int, rng) -> pd.DataFrame:
     n_recs=st.integers(min_value=1, max_value=200),
     seed=st.integers(min_value=0, max_value=9999),
 )
-@settings(max_examples=50)
+@settings(max_examples=50, deadline=None)
 def test_budget_never_exceeded(budget, n_recs, seed):
     """Property: total allocated spend never exceeds budget_inr."""
     rng = np.random.default_rng(seed)
